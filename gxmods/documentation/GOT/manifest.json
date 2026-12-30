@@ -1,0 +1,298 @@
+{
+    "name": "Game of Thrones: Ice & Fire",
+    "description": "Winter is coming to Opera GX. Multiple selectable Fire & Ice color themes independent from wallpapers, 5 Game of Thrones browser icon options (Targaryen, Stark, Lannister, Baratheon, Iron Throne), Iron Throne & Field of Fire dark wallpapers + live video wallpaper, Valyrian steel sounds, orchestral ambience, SkSL shaders, and themed web styling.",
+    "developer": {
+        "name": "Custom Fan Mod"
+    },
+    "icons": {
+        "512": "targaryan.png"
+    },
+    "manifest_version": 3,
+    "mod": {
+        "license": "license.txt",
+        "schema_version": 2,
+        "payload": {
+            "app_icon": [
+                {
+                    "id": "got_targaryen_icon",
+                    "name": "House Targaryen Crest",
+                    "path": "targaryan.png"
+                },
+                {
+                    "id": "got_stark_icon",
+                    "name": "House Stark Direwolf",
+                    "path": "app_icon/stark_icon.png"
+                },
+                {
+                    "id": "got_lannister_icon",
+                    "name": "House Lannister Lion",
+                    "path": "app_icon/lannister_icon.png"
+                },
+                {
+                    "id": "got_baratheon_icon",
+                    "name": "House Baratheon Stag",
+                    "path": "app_icon/baratheon_icon.png"
+                },
+                {
+                    "id": "got_iron_throne_icon",
+                    "name": "Iron Throne & Crown",
+                    "path": "app_icon/iron_throne_icon.png"
+                }
+            ],
+            "background_music": [
+                {
+                    "id": "ice_and_fire_suite",
+                    "name": "Song of Ice & Fire",
+                    "tracks": [
+                        "music/layer1.mp3",
+                        "music/layer2.mp3",
+                        "music/layer3.mp3",
+                        "music/layer4.mp3"
+                    ]
+                }
+            ],
+            "browser_sounds": [
+                {
+                    "id": "valyrian_ui",
+                    "name": "Valyrian Steel UI",
+                    "sounds": {
+                        "CLICK": [
+                            "sound/click.mp3"
+                        ],
+                        "FEATURE_SWITCH_OFF": [
+                            "sound/feature_switch_off.mp3"
+                        ],
+                        "FEATURE_SWITCH_ON": [
+                            "sound/feature_switch_on.mp3"
+                        ],
+                        "HOVER": [
+                            "sound/hover.mp3"
+                        ],
+                        "HOVER_UP": [
+                            "sound/hover.mp3"
+                        ],
+                        "IMPORTANT_CLICK": [
+                            "sound/important_click.mp3"
+                        ],
+                        "LEVEL_UPGRADE": [
+                            "sound/level_upgrade.mp3"
+                        ],
+                        "LIMITER_OFF": [
+                            "sound/limiter_off.mp3"
+                        ],
+                        "LIMITER_ON": [
+                            "sound/limiter_on.mp3"
+                        ],
+                        "SWITCH_TOGGLE": [
+                            "sound/switch.mp3"
+                        ],
+                        "TAB_CLOSE": [
+                            "sound/close_tab.mp3"
+                        ],
+                        "TAB_INSERT": [
+                            "sound/new_tab.mp3"
+                        ],
+                        "TAB_SLASH": [
+                            "sound/tab_slash.mp3"
+                        ]
+                    }
+                }
+            ],
+            "keyboard_sounds": [
+                {
+                    "id": "valyrian_keys",
+                    "name": "Valyrian Forge Keys",
+                    "sounds": {
+                        "TYPING_BACKSPACE": [
+                            "keyboard/backspace.wav"
+                        ],
+                        "TYPING_ENTER": [
+                            "keyboard/enter.wav"
+                        ],
+                        "TYPING_LETTER": [
+                            "keyboard/letter_1.wav",
+                            "keyboard/letter_2.wav",
+                            "keyboard/letter_3.wav",
+                            "keyboard/letter_4.wav"
+                        ],
+                        "TYPING_SPACE": [
+                            "keyboard/space.wav"
+                        ]
+                    }
+                }
+            ],
+            "page_styles": [
+                {
+                    "id": "got_web_style",
+                    "name": "Fire & Ice Web Style",
+                    "css": [
+                        "webmodding/got_theme.css"
+                    ],
+                    "matches": [
+                        "https://*.opera.com/*",
+                        "https://gameofthrones.fandom.com/*",
+                        "https://awoiaf.westeros.org/*"
+                    ]
+                }
+            ],
+            "shaders": [
+                {
+                    "id": "valyrian_embers",
+                    "name": "Valyrian Embers",
+                    "animation": {
+                        "duration": 60,
+                        "steps": 3600
+                    },
+                    "path": "shader/valyrian_embers.txt"
+                },
+                {
+                    "id": "winter_blizzard",
+                    "name": "Winter Blizzard",
+                    "animation": {
+                        "duration": 60,
+                        "steps": 3600
+                    },
+                    "path": "shader/winter_blizzard.txt"
+                },
+                {
+                    "id": "long_night",
+                    "name": "Long Night",
+                    "path": "shader/long_night.txt"
+                }
+            ],
+            "theme": [
+                {
+                    "id": "fire_and_ice",
+                    "name": "Dragonfire Gold & Winter Ice",
+                    "dark": {
+                        "gx_accent": {
+                            "h": 38,
+                            "s": 86,
+                            "l": 56
+                        },
+                        "gx_secondary_base": {
+                            "h": 220,
+                            "s": 22,
+                            "l": 16
+                        }
+                    },
+                    "light": {
+                        "gx_accent": {
+                            "h": 208,
+                            "s": 68,
+                            "l": 42
+                        },
+                        "gx_secondary_base": {
+                            "h": 210,
+                            "s": 28,
+                            "l": 88
+                        }
+                    }
+                },
+                {
+                    "id": "targaryen_blood",
+                    "name": "House Targaryen Crimson",
+                    "dark": {
+                        "gx_accent": {
+                            "h": 352,
+                            "s": 82,
+                            "l": 52
+                        },
+                        "gx_secondary_base": {
+                            "h": 0,
+                            "s": 14,
+                            "l": 16
+                        }
+                    },
+                    "light": {
+                        "gx_accent": {
+                            "h": 352,
+                            "s": 76,
+                            "l": 44
+                        },
+                        "gx_secondary_base": {
+                            "h": 355,
+                            "s": 20,
+                            "l": 88
+                        }
+                    }
+                },
+                {
+                    "id": "stark_winter",
+                    "name": "House Stark Winter Slate",
+                    "dark": {
+                        "gx_accent": {
+                            "h": 204,
+                            "s": 72,
+                            "l": 58
+                        },
+                        "gx_secondary_base": {
+                            "h": 212,
+                            "s": 26,
+                            "l": 16
+                        }
+                    },
+                    "light": {
+                        "gx_accent": {
+                            "h": 210,
+                            "s": 62,
+                            "l": 40
+                        },
+                        "gx_secondary_base": {
+                            "h": 210,
+                            "s": 22,
+                            "l": 88
+                        }
+                    }
+                }
+            ],
+            "wallpaper": [
+                {
+                    "id": "iron_throne",
+                    "name": "Iron Throne & Winterfell",
+                    "dark": {
+                        "image": "wallpaper/dark.jpg",
+                        "text_color": "#F5D78E",
+                        "text_shadow": "#090608"
+                    },
+                    "light": {
+                        "image": "wallpaper/light.jpg",
+                        "text_color": "#1A2634",
+                        "text_shadow": "#E8F1F8"
+                    }
+                },
+                {
+                    "id": "loot_train",
+                    "name": "Field of Fire (Dark 2)",
+                    "dark": {
+                        "image": "wallpaper/dark2.jpg",
+                        "text_color": "#FFE0B2",
+                        "text_shadow": "#0B0606"
+                    },
+                    "light": {
+                        "image": "wallpaper/light.jpg",
+                        "text_color": "#1A2634",
+                        "text_shadow": "#E8F1F8"
+                    }
+                },
+                {
+                    "id": "live_1",
+                    "name": "Live Wallpaper 1",
+                    "dark": {
+                        "image": "wallpaper/live/live1.webm",
+                        "first_frame": "wallpaper/live/live1_first_frame.jpg",
+                        "text_color": "#FFFFFF",
+                        "text_shadow": "#090608"
+                    },
+                    "light": {
+                        "image": "wallpaper/live/live1.webm",
+                        "first_frame": "wallpaper/live/live1_first_frame.jpg",
+                        "text_color": "#FFFFFF",
+                        "text_shadow": "#090608"
+                    }
+                }
+            ]
+        }
+    },
+    "version": "1.3"
+}

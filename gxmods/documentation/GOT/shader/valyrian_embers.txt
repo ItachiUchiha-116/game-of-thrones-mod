@@ -1,0 +1,59 @@
+// Valyrian Embers — Animated Opera GX SkSL Shader
+// Subtle molten gold & crimson dragonfire sparks drifting up along outer edges.
+// Center viewport stays crisp and readable; uses no iMouse uniform for low GPU cost.
+
+uniform shader iChunk;
+uniform float2 iChunkSize;
+uniform float2 iChunkOffset;
+uniform float iFrame;
+
+const half3 EMBER_GOLD = half3(0.96, 0.66, 0.24);
+const half3 EMBER_CRIMSON = half3(0.76, 0.16, 0.18);
+const half3 HEARTH_TINT = half3(0.18, 0.06, 0.03);
+
+float2 hash22(float2 p) {
+    return fract(sin(float2(
+        dot(p, float2(127.1, 311.7)),
+        dot(p, float2(269.5, 183.3))
+    )) * 43758.5453);
+}
+
+half4 main(float2 xy) {
+    half4 color = iChunk.eval(xy);
+    float2 uv = xy / max(iChunkSize, float2(1.0));
+
+    // Edge weight: strong along left/right borders, zero in the clean center
+    float edgeX = abs(uv.x * 2.0 - 1.0);
+    float edgeY = abs(uv.y * 2.0 - 1.0);
+    float edgeMask = clamp(smoothstep(0.42, 1.0, edgeX) * 0.92 + smoothstep(0.68, 1.0, edgeY) * 0.35, 0.0, 1.0);
+
+    // Subtle warm hearth vignette at outer edges
+    float vig = smoothstep(0.55, 1.15, length((uv - 0.5) * float2(1.55, 1.25)));
+    color.rgb = mix(color.rgb, color.rgb * half(1.0 - vig * 0.28) + HEARTH_TINT * half(vig * 0.35), half(vig));
+
+    // Two lightweight parallax layers of rising embers
+    half3 sparks = half3(0.0);
+    float2 basePos = xy + iChunkOffset;
+
+    for (int i = 0; i < 2; i++) {
+        float layer = float(i);
+        float cellSize = mix(46.0, 74.0, layer);
+        float speed = mix(48.0, 26.0, layer);
+        float2 p = basePos + float2(sin(iFrame * 0.0628318 * (layer + 1.0) + basePos.y * 0.008) * 14.0, iFrame * speed * 0.12);
+        float2 cell = floor(p / cellSize);
+        float2 local = fract(p / cellSize) - 0.5;
+        float2 rnd = hash22(cell + layer * 41.0);
+
+        float alive = step(0.84, rnd.x);
+        float2 center = (rnd - 0.5) * 0.55;
+        float dist = length(local - center);
+        float flicker = 0.55 + 0.45 * sin(iFrame * 0.188495 + rnd.y * 6.28318);
+        float glow = exp(-dist * dist * mix(135.0, 88.0, layer)) * alive * flicker;
+
+        half3 tint = mix(EMBER_CRIMSON, EMBER_GOLD, half(rnd.y));
+        sparks += tint * half(glow * mix(0.62, 0.42, layer));
+    }
+
+    color.rgb += sparks * half(edgeMask);
+    return color;
+}

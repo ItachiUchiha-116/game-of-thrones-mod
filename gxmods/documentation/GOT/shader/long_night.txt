@@ -1,0 +1,25 @@
+// Long Night — Static Opera GX SkSL Shader
+// Ultra-low GPU steel-blue cinematic contrast grade with subtle cold edge vignette.
+
+uniform shader iChunk;
+uniform float2 iChunkSize;
+
+const half3 STEEL_TINT = half3(0.92, 0.96, 1.05);
+const half3 NIGHT_SHADOW = half3(0.04, 0.07, 0.12);
+
+half4 main(float2 xy) {
+    half4 color = iChunk.eval(xy);
+    float2 uv = xy / max(iChunkSize, float2(1.0));
+
+    // Gentle cool northern steel tint & slight contrast tightening
+    half3 graded = color.rgb * STEEL_TINT;
+    half lum = dot(graded, half3(0.2126, 0.7152, 0.0722));
+    graded = mix(half3(lum), graded, half(0.92));
+
+    // Subtle dark outer vignette for cinematic depth
+    float d = length((uv - 0.5) * float2(1.45, 1.25));
+    half vig = half(smoothstep(0.60, 1.22, d));
+    graded = mix(graded, mix(graded * half(0.72), NIGHT_SHADOW, half(0.25)), vig * half(0.55));
+
+    return half4(clamp(graded, half3(0.0), half3(1.0)), color.a);
+}

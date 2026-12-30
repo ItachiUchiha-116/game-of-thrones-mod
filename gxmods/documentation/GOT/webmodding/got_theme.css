@@ -1,0 +1,76 @@
+/* Game of Thrones: Ice & Fire — Opera GX Web Modding Stylesheet
+ * Dynamically adapts to Opera GX Dark (Dragonfire Gold / Obsidian)
+ * and Light (Winterfell Steel Blue / Glacial Frost) theme variables.
+ */
+
+:root {
+    --got-accent: env(-opera-gx-accent-color);
+    --got-bg: env(-opera-gx-background-color);
+    --got-accent-soft: rgba(
+        env(-opera-gx-accent-color-r),
+        env(-opera-gx-accent-color-g),
+        env(-opera-gx-accent-color-b),
+        0.18
+    );
+    --got-accent-border: rgba(
+        env(-opera-gx-accent-color-r),
+        env(-opera-gx-accent-color-g),
+        env(-opera-gx-accent-color-b),
+        0.42
+    );
+}
+
+/* Regal serif hierarchy for headings */
+h1, h2, h3,
+.page-header__title,
+#firstHeading {
+    font-family: "Cinzel", "Trajan Pro", "Palatino Linotype", Georgia, serif !important;
+    letter-spacing: 0.03em;
+    border-bottom-color: var(--got-accent-border) !important;
+}
+
+/* Accent links with subtle molten/frost hover glow */
+a {
+    color: var(--got-accent);
+    transition: text-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+    text-shadow: 0 0 10px var(--got-accent-soft);
+}
+
+/* Selection highlight matching active Fire or Ice accent */
+::selection {
+    background: var(--got-accent);
+    color: #0b0e14;
+}
+
+/* Subtle gilded / ice-steel custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--got-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--got-accent-border);
+    border-radius: 5px;
+    border: 2px solid var(--got-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--got-accent);
+}
+
+/* Refined accent framing on navigation/header/code surfaces */
+header, nav, .global-navigation {
+    border-bottom-color: var(--got-accent-border) !important;
+}
+
+blockquote, .portable-infobox, .infobox {
+    border-color: var(--got-accent-border) !important;
+    box-shadow: 0 0 18px var(--got-accent-soft);
+}

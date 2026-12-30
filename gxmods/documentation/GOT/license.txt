@@ -1,0 +1,36 @@
+===============================================================================
+  GAME OF THRONES: ICE & FIRE — OPERA GX MOD (v1.3)
+===============================================================================
+
+CREDITS & SOURCES
+-------------------------------------------------------------------------------
+1. Wallpapers (wallpaper/)
+   - dark.jpg & light.jpg: Original bespoke dark/winter fantasy artwork
+     (1920x1080 progressive JPEG).
+   - dark2.jpg: User-supplied alternate dark wallpaper (optimized to 1920x1080).
+   - live/live1.webm & live1_first_frame.jpg: User-supplied live video wallpaper
+     converted to muted VP9 WebM (1920x1080, 0.21 MB) with extracted frame 0.
+
+2. Mod Icon & 5 Opera GX Browser App Icons (targaryan.png, app_icon/)
+   - targaryan.png: User-supplied House Targaryen crest, circular 512x512 RGBA PNG.
+   - app_icon/stark_icon.png: User-supplied House Stark direwolf enhanced with
+     northern silver-steel grading, micro-contrast, and frosted circular border.
+   - app_icon/lannister_icon.png: Bespoke circular House Lannister golden lion.
+   - app_icon/baratheon_icon.png: Bespoke circular House Baratheon crowned stag.
+   - app_icon/iron_throne_icon.png: Bespoke circular Iron Throne crown & swords.
+
+3. Keyboard & Browser Sound Effects (keyboard/*.wav, sound/*.mp3)
+   - Original procedurally synthesized Valyrian-steel, iron-latch, stone, and
+     leather foley generated via Python / NumPy / lameenc.
+
+4. Background Music (music/layer1.mp3 .. music/layer4.mp3)
+   - Original 4-layer vertically remixable D-minor dark medieval ambient suite
+     (48.0 s seamless loop, 48 kHz stereo 160 kbps MP3).
+
+5. SkSL Shaders (shader/*.txt) & Web Modding (webmodding/got_theme.css)
+   - Valyrian Embers, Winter Blizzard, Long Night, and dynamic Fire & Ice CSS.
+
+LICENSE & DISCLAIMER
+-------------------------------------------------------------------------------
+Unofficial fan-inspired mod for personal customization. User-supplied assets
+remain the property of their respective owners. Opera GX © Opera Software.

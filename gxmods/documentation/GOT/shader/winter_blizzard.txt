@@ -1,0 +1,58 @@
+// Winter Blizzard — Animated Opera GX SkSL Shader
+// Delicate icy silver-blue snow motes drifting diagonally across the outer edges.
+// Center viewport stays crisp and readable; uses no iMouse uniform for low GPU cost.
+
+uniform shader iChunk;
+uniform float2 iChunkSize;
+uniform float2 iChunkOffset;
+uniform float iFrame;
+
+const half3 SNOW_SILVER = half3(0.86, 0.93, 1.0);
+const half3 FROST_BLUE = half3(0.48, 0.68, 0.88);
+
+float2 hash22(float2 p) {
+    return fract(sin(float2(
+        dot(p, float2(127.1, 311.7)),
+        dot(p, float2(269.5, 183.3))
+    )) * 43758.5453);
+}
+
+half4 main(float2 xy) {
+    half4 color = iChunk.eval(xy);
+    float2 uv = xy / max(iChunkSize, float2(1.0));
+
+    // Keep center content crystal-clear; show frost & snow mainly around margins
+    float edgeX = abs(uv.x * 2.0 - 1.0);
+    float edgeY = abs(uv.y * 2.0 - 1.0);
+    float edgeMask = clamp(smoothstep(0.38, 1.0, edgeX) * 0.95 + smoothstep(0.70, 1.0, edgeY) * 0.45, 0.0, 1.0);
+
+    // Subtle frosty rim glow along viewport edges
+    float frostVig = smoothstep(0.62, 1.18, length((uv - 0.5) * float2(1.5, 1.25)));
+    color.rgb = mix(color.rgb, color.rgb * half(0.96) + FROST_BLUE * half(0.08), half(frostVig * 0.65));
+
+    // Two drifting parallax snow layers
+    half3 flakes = half3(0.0);
+    float2 basePos = xy + iChunkOffset;
+
+    for (int i = 0; i < 2; i++) {
+        float layer = float(i);
+        float cellSize = mix(40.0, 66.0, layer);
+        float fallSpeed = mix(42.0, 22.0, layer);
+        float windX = iFrame * fallSpeed * 0.09;
+        float fallY = -iFrame * fallSpeed * 0.14;
+        float2 p = basePos + float2(windX, fallY);
+        float2 cell = floor(p / cellSize);
+        float2 local = fract(p / cellSize) - 0.5;
+        float2 rnd = hash22(cell + layer * 73.0);
+
+        float present = step(0.76, rnd.x);
+        float2 sway = float2(sin(iFrame * 0.0628318 + rnd.y * 6.28318) * 0.12, 0.0);
+        float dist = length(local - (rnd - 0.5) * 0.48 - sway);
+        float flake = smoothstep(mix(0.10, 0.14, layer), 0.01, dist) * present;
+
+        flakes += mix(FROST_BLUE, SNOW_SILVER, half(rnd.y)) * half(flake * mix(0.48, 0.34, layer));
+    }
+
+    color.rgb += flakes * half(edgeMask);
+    return color;
+}
