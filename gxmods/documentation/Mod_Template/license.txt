@@ -1,0 +1,47 @@
+===============================================================================
+  GAME OF THRONES: ICE & FIRE — OPERA GX MOD
+===============================================================================
+
+DESCRIPTION
+-------------------------------------------------------------------------------
+A fan-inspired "Song of Ice & Fire" Opera GX browser mod built on the official
+Opera GX Mod_Template structure (schema_version 2). Keeps color themes completely
+independent from wallpapers so you can pair any Fire/Ice UI theme with any
+static or live wallpaper, plus a custom circular House Targaryen browser logo.
+
+CREDITS & SOURCES
+-------------------------------------------------------------------------------
+1. Wallpapers (wallpaper/dark.jpg, wallpaper/dark2.jpg, wallpaper/light.jpg)
+   - dark.jpg & light.jpg: Original bespoke dark/winter fantasy artwork
+     optimized to 1920x1080 progressive JPEG for Opera GX safe zones.
+   - dark2.jpg: User-supplied alternate dark wallpaper optimized to 1920x1080
+     progressive JPEG.
+   - wallpaper/live/: Optional user-supplied live video wallpaper slots
+     managed via ../../sync_live_wallpapers.py.
+
+2. Mod Icon & Opera GX App Icon (icon_512.png)
+   - User-supplied three-headed dragon crest cleanly cropped into a circular
+     512x512 RGBA PNG with anti-aliased transparency and hairline crimson rim.
+     Used for both the mod listing icon and the Opera GX browser app_icon.
+
+3. Keyboard & Browser Sound Effects (keyboard/*.wav, sound/*.mp3)
+   - Original procedurally synthesized Valyrian-steel, iron-latch, stone, and
+     leather foley generated via Python / NumPy / lameenc.
+
+4. Background Music (music/layer1.mp3 .. music/layer4.mp3)
+   - Original 4-layer vertically remixable dark medieval ambient suite in
+     D minor (48.0 s seamless loop, 48 kHz stereo 160 kbps MP3) synthesized via
+     Python / NumPy / lameenc.
+
+5. SkSL Shaders (shader/*.txt)
+   - Valyrian Embers (animated), Winter Blizzard (animated), and Long Night
+     (static, ultra-low GPU).
+
+6. Web Modding Stylesheet (webmodding/got_theme.css)
+   - Custom responsive CSS using Opera GX dynamic env(-opera-gx-*) variables.
+
+LICENSE & DISCLAIMER
+-------------------------------------------------------------------------------
+This is an unofficial fan-inspired browser mod. Personal customization only.
+User-supplied assets remain the property of their respective owners.
+Opera GX Mod framework © Opera Software.
